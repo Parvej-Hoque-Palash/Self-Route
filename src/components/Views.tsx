@@ -463,7 +463,7 @@ export const Welcome = ({ section = 'countries' }: { section?: 'countries' | 'sc
           ? 'Pick a scholarship from the menu. Each one has How to Apply, Requirements and a direct link to Apply.'
           : section === 'documents'
           ? 'Pick a document from the menu (CV, SOP / MOL, LOR, Work / Research Experience) to see how to prepare it step by step.'
-          : 'Open the menu, pick a country, then follow University Admission → degree → application track. Every university and scholarship has a step-by-step guide, requirements and a direct link to apply. Visa Processing has its own guide for each degree.'}
+          : 'Use the menu on the left (on a phone, tap Countries), pick a country, then follow University Admission → degree → application track. Every university and scholarship has a step-by-step guide, requirements and a direct link to apply. Visa Processing has its own guide for each degree.'}
       </p>
     </Card>
   </div>

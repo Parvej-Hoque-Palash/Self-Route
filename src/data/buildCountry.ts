@@ -11,6 +11,9 @@ export interface UniCfg {
   /** Different link for Masters / PhD (graduate admissions page) */
   gradUrl?: string;
   portalName?: string;
+  /** Official application link / window for a specific degree (replaces the country default for that degree) */
+  urls?: Partial<Record<Degree, string>>;
+  deadlines?: Partial<Record<Degree, string>>;
   /** Degrees this university is applied to DIRECTLY (default: all three) */
   degrees?: Degree[];
   /** 'tech' (engineering-focused) or 'general'. Picks the sample program list. */
@@ -149,8 +152,8 @@ const tracks = (c: CountryCfg, d: Degree): DegreeTracks => ({
         name: u.name,
         degree: d,
         portalName: u.portalName ?? `${u.name} application portal`,
-        url: d !== 'bachelor' && u.gradUrl ? u.gradUrl : u.url,
-        deadline: c.deadlines[d],
+        url: u.urls?.[d] ?? (d !== 'bachelor' && u.gradUrl ? u.gradUrl : u.url),
+        deadline: u.deadlines?.[d] ?? c.deadlines[d],
         language: c.language,
         gpa: GPA[d],
         programs: d !== 'phd' && u.programs?.[d] ? programsFor(slug(u.name), u.programs[d]!) : defaultPrograms(slug(u.name), d, u.profile ?? 'general'),

@@ -1,4 +1,4 @@
-import { ChevronRight, Compass, Moon, Sun, X } from 'lucide-react';
+import { ChevronRight, Moon, Plane, Sun, X } from 'lucide-react';
 import type { TreeNode } from '../lib/tree';
 
 interface SidebarProps {
@@ -72,7 +72,7 @@ export const Sidebar = ({ tree, expanded, selectedId, dark, heading, onToggle, o
     <div className="flex items-start justify-between gap-2 border-b border-[#E5E7EB] px-5 py-5 dark:border-[#1F2937]">
       <div className="flex items-center gap-3">
         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3E8FF] text-[#A800E5] dark:bg-[#2E1049] dark:text-[#B833F5]">
-          <Compass size={22} />
+          <Plane size={22} />
         </span>
         <div>
           <p className="text-lg font-bold leading-tight text-[#111827] dark:text-[#F9FAFB]">Self Route</p>

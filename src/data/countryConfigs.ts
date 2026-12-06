@@ -226,9 +226,16 @@ const italy: CountryCfg = {
   language: 'IELTS 6.0-6.5 for English programs, or Italian B2 for Italian programs',
   universities: [
     { name: 'Politecnico di Milano', profile: 'tech', url: 'https://www.polimi.it/en/', portalName: 'Politecnico di Milano application portal' },
-    { name: 'University of Bologna', url: 'https://www.unibo.it/en', portalName: 'Studenti Online' },
+    { name: 'University of Bologna', url: 'https://www.unibo.it/en', portalName: 'Studenti Online', urls: { masters: 'https://www.unibo.it/en/study/enrolment-fees-and-other-procedures/degree-programmes' }, deadlines: { masters: 'Opens 28 Nov 2026' } },
     { name: 'Sapienza University of Rome', url: 'https://www.uniroma1.it/en', portalName: 'Infostud' },
     { name: 'Politecnico di Torino', profile: 'tech', url: 'https://www.polito.it/en', portalName: 'Politecnico di Torino application portal' },
+    { name: 'University of Milano-Bicocca', url: 'https://apply.unimib.it/', degrees: ['masters'], deadlines: { masters: 'Opened 21 Oct, deadline 22 Dec 2026' } },
+    { name: 'University of Pavia', url: 'https://apply.unipv.eu/', degrees: ['masters'], deadlines: { masters: '12–18 Nov 2026' } },
+    { name: 'University of Siena', url: 'https://apply.unisi.it/', degrees: ['masters'], deadlines: { masters: 'Programs opened 6 Nov, deadline pending (check the portal)' } },
+    { name: 'University of Camerino', url: 'https://www.unicam.it/international-student/study-at-unicam/admissions', degrees: ['masters'], deadlines: { masters: 'Opens mid-November, deadline coming soon (check the page)' } },
+    { name: 'University of Genoa', url: 'https://unige.it/en/international-enrolment', degrees: ['masters'], deadlines: { masters: 'Opens 26 Nov' } },
+    { name: 'University of Bergamo', url: 'https://apply.unibg.it/', degrees: ['masters'], deadlines: { masters: '26 Nov 2026 – 15 Jan 2027' } },
+    { name: 'University of Turin', url: 'https://apply.unito.it/', degrees: ['masters'], deadlines: { masters: 'Opens 26 Nov' } },
   ],
   portals: [
     {

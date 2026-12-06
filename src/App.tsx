@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ChevronRight, Compass, FileText, Globe2, Award, Menu } from 'lucide-react';
+import { ChevronRight, FileText, Globe2, Award, Plane } from 'lucide-react';
 import { countries } from './data/allCountries';
 import { globalScholarships } from './data/scholarshipsData';
 import { documentGuides } from './data/documentsData';
@@ -94,7 +94,11 @@ export default function App() {
           type="button"
           role="tab"
           aria-selected={section === id}
-          onClick={() => setSection(id)}
+          onClick={() => {
+            setSection(id);
+            // On a phone the tabs are also the menu buttons: open this section's menu.
+            if (!window.matchMedia('(min-width: 768px)').matches) setDrawerOpen(true);
+          }}
           className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium transition-colors sm:px-4 ${
             section === id
               ? 'bg-[#A800E5] text-white shadow-sm dark:bg-[#9333EA]'
@@ -114,7 +118,7 @@ export default function App() {
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E8FF] text-[#A800E5] dark:bg-[#2E1049] dark:text-[#B833F5]">
-              <Compass size={20} />
+              <Plane size={20} />
             </span>
             <div className="leading-tight">
               <p className="text-lg font-bold text-[#111827] dark:text-[#F9FAFB]">Self Route</p>
@@ -122,13 +126,6 @@ export default function App() {
             </div>
           </div>
           <div className="hidden md:block md:w-[26rem]">{tabs}</div>
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            className="flex items-center gap-2 rounded-xl bg-[#A800E5] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8B00C2] dark:bg-[#9333EA] md:hidden"
-          >
-            <Menu size={18} /> {LABEL[section]} / Menu
-          </button>
         </div>
         <div className="mt-2 md:hidden">{tabs}</div>
       </header>
