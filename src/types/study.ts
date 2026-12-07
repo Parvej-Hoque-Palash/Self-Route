@@ -24,7 +24,8 @@ export interface ActionLeafData {
 export interface ProfessorItem {
   id: string;
   name: string;
-  email: string;
+  /** Optional: leave out when no public email is known */
+  email?: string;
   researchInterests: string[];
 }
 
@@ -34,6 +35,10 @@ export interface ProgramItem {
   name: string;
   /** PhD: potential supervisors */
   professors?: ProfessorItem[];
+  /** Optional note shown under the professor list (replaces the sample-data warning) */
+  note?: string;
+  /** Optional link to the position or program page */
+  link?: string;
   /** Optional program-specific guide. Falls back to the university's guide. */
   details?: ActionLeafData;
 }

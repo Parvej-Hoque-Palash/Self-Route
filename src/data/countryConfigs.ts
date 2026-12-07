@@ -10,6 +10,7 @@
  *
  * NOTE: Sample guidance. Deadlines, fees, amounts and links change often. Always verify on official websites.
  */
+import type { ProgramItem } from '../types/study';
 import type { CountryCfg } from './buildCountry';
 
 const IELTS = 'IELTS 6.5+ / TOEFL 90+ (or the English test the program accepts)';
@@ -27,7 +28,32 @@ const usa: CountryCfg = {
   universities: [
     { name: 'MIT', profile: 'tech', url: 'https://mitadmissions.org/apply/', gradUrl: 'https://oge.mit.edu/graduate-admissions/', portalName: 'MyMIT / MIT graduate application' },
     { name: 'UC Berkeley', profile: 'tech', url: 'https://admissions.berkeley.edu/', gradUrl: 'https://grad.berkeley.edu/admissions/', portalName: 'UC Application / Berkeley Graduate Application' },
-    { name: 'Stanford University', url: 'https://admission.stanford.edu/', gradUrl: 'https://gradadmissions.stanford.edu/', degrees: ['masters', 'phd'] },
+    {
+      name: 'Stanford University',
+      url: 'https://admission.stanford.edu/',
+      gradUrl: 'https://gradadmissions.stanford.edu/',
+      degrees: ['masters', 'phd'],
+      documents: [
+        'Curriculum vitae with links to publications and developed software',
+        'Research statement (maximum 2 pages): prior work and the future areas you want to work on',
+        'Names of 2 or more SAIL professors you are interested in working with',
+        'Preferred start date',
+        'Names and contact details of two references (two reference letters due by 10 Jan 2027)',
+      ],
+      notes: [
+        'Stanford AI Lab (SAIL) Postdoctoral Fellows Program is open now. Important: this is a postdoctoral fellowship, not a PhD admission. Applicants must have completed their PhD before the fellowship starts.',
+        'Applications are submitted through a Google form (needs a Google account). If you cannot use it, email the materials to sail-fellows-program@stanford.edu. Applications are accepted on a rolling basis, and review begins on 4 Jan 2027.',
+      ],
+      phdPrograms: [
+        {
+          id: 'stanford-sail-postdoc',
+          name: 'SAIL Postdoctoral Fellows Program (Stanford AI Lab)',
+          link: 'https://lnkd.in/gucYZGqf',
+          professors: [],
+          note: 'Two-year funded postdoctoral position with Stanford AI faculty. Possible start date: 1 Aug 2027 to 1 Jan 2028. Open to the full breadth of AI and machine learning: robotics, statistical machine learning, generative AI, reinforcement learning, computer vision, natural language processing, genomics and healthcare, AI’s societal impact, and AI-connected cognitive science and neuroscience. Postdocs may also teach or co-teach courses at Stanford. For full consideration, apply by 4 Jan 2027 (applications are still accepted after that date). Reference letters are due by 10 Jan 2027. Questions: sail-fellows-program@stanford.edu. You choose 2 or more SAIL professors yourself in the application, so no supervisor list is shown here. The link is the LinkedIn short link from the announcement post.',
+        },
+      ],
+    },
     { name: 'Carnegie Mellon University', profile: 'tech', url: 'https://www.cmu.edu/admission/', degrees: ['masters', 'phd'] },
     { name: 'Georgia Tech', profile: 'tech', url: 'https://admission.gatech.edu/', gradUrl: 'https://grad.gatech.edu/', degrees: ['masters', 'phd'] },
   ],
@@ -225,6 +251,30 @@ const italy: CountryCfg = {
   },
   language: 'IELTS 6.0-6.5 for English programs, or Italian B2 for Italian programs',
   universities: [
+    {
+      name: 'Bocconi University',
+      url: 'https://www.unibocconi.it/en/programs/phd/admissions',
+      portalName: 'Bocconi PhD School online application',
+      degrees: ['phd'],
+      deadlines: { phd: 'Opens 3 Nov 2026, closes 8 Feb 2027 at 23:59 CET (for 2027-28)' },
+      eligibility: ['Strong scientific and mathematical background and graduate training in Computer Science, Mathematics, Physics, Engineering, Statistics, Data Science or related fields'],
+      documents: ['Curriculum Vitae (mandatory)', 'Academic records (mandatory)', 'Statement of purpose (mandatory)'],
+      notes: [
+        'Program: PhD in Computing Sciences and Artificial Intelligence (CS-AI), four years, full-time, taught in English, Department of Computing Sciences. Program page: https://www.unibocconi.it/en/programs/phd/phd-computing-sciences-and-artificial-intelligence',
+        'Program Director: Giulio Malavolta. Program Officer: Angela Baldassarre.',
+        'Doctoral fellowships are available, funded by the Tech Europe Foundation (TEF). The official call lists 6 fellowships plus 2 project-based fellowships.',
+        'Chiara Plizzari (Assistant Professor, Computer Vision and Video Understanding) says in a LinkedIn post that she welcomes candidates interested in a wide range of areas, including Machine Learning and Computer Science, and is happy to hear from motivated students. Her post gives the same deadline: 8 February 2027 at 11:59 p.m. CET.',
+        'Results are announced no later than 15 March 2027. Questions: phdadmission@unibocconi.it',
+      ],
+      phdPrograms: [
+        {
+          id: 'bocconi-cs-ai',
+          name: 'PhD in Computing Sciences and Artificial Intelligence',
+          note: 'Faculty of the Department of Computing Sciences who teach in the program, including PhD supervisors. Emails and research interests are shown only where they are public (Chiara Plizzari so far), so check each professor’s Bocconi page before contacting anyone. Research areas of the program: theoretical computer science, algorithms, computational complexity, cryptography, optimization, and the foundations and applications of machine learning (including natural language processing and computer vision), connected to computational neuroscience, biology and the physics of complex systems.',
+          professors: [{ id: 'bocconi-malavolta', name: 'Giulio Malavolta (PhD Program Director)', researchInterests: [] }, { id: 'bocconi-plizzari', name: 'Chiara Plizzari (Assistant Professor)', email: 'chiara.plizzari@unibocconi.it', researchInterests: ['Computer Vision', 'Video Understanding', 'Multi-Modal Learning', 'Egocentric Vision', 'Vision and Language', 'Domain Adaptation and Generalization', '4D Scene Understanding'] }, { id: 'bocconi-celli', name: 'Andrea Celli', researchInterests: [] }, { id: 'bocconi-sanita', name: 'Laura Sanità', researchInterests: [] }, { id: 'bocconi-lucibello', name: 'Carlo Lucibello', researchInterests: [] }, { id: 'bocconi-baldassi', name: 'Carlo Baldassi', researchInterests: [] }, { id: 'bocconi-blasiok', name: 'Jaroslaw Blasiok', researchInterests: [] }, { id: 'bocconi-mezard', name: 'Marc Mezard', researchInterests: [] }, { id: 'bocconi-brunel', name: 'Nicolas Brunel', researchInterests: [] }, { id: 'bocconi-polak', name: 'Adam Teodor Polak', researchInterests: [] }],
+        },
+      ],
+    },
     { name: 'Politecnico di Milano', profile: 'tech', url: 'https://www.polimi.it/en/', portalName: 'Politecnico di Milano application portal' },
     { name: 'University of Bologna', url: 'https://www.unibo.it/en', portalName: 'Studenti Online', urls: { masters: 'https://www.unibo.it/en/study/enrolment-fees-and-other-procedures/degree-programmes' }, deadlines: { masters: 'Opens 28 Nov 2026' } },
     { name: 'Sapienza University of Rome', url: 'https://www.uniroma1.it/en', portalName: 'Infostud' },
@@ -520,6 +570,25 @@ const austria: CountryCfg = {
   },
 };
 
+const LINKEDIN = 'a LinkedIn shortlist of Danish PhD positions (Dec 2026)';
+
+/** One open, funded PhD position. Sources: EveryPhD list (Machine Learning in Denmark, updated 6 Dec 2026) and a LinkedIn shortlist of Danish PhD positions. */
+const dkPosition = (
+  id: string,
+  title: string,
+  description: string,
+  location: string,
+  deadline: string,
+  topics: string[],
+  o: { funding?: string; link?: string; source?: string } = {},
+): ProgramItem => ({
+  id,
+  name: title,
+  professors: [],
+  ...(o.link ? { link: o.link } : {}),
+  note: `${description} Location: ${location}. ${o.funding ?? 'Fully funded, 3 years'}. Application deadline: ${deadline}.${topics.length ? ` Topics: ${topics.join(', ')}.` : ''} No supervisor names are listed for this position, so check the university’s job page for the contact person, the exact application link and the requirements. Source: ${o.source ?? 'EveryPhD list updated 6 Dec 2026'}.`,
+});
+
 const denmark: CountryCfg = {
   id: 'denmark',
   name: 'Denmark',
@@ -531,9 +600,63 @@ const denmark: CountryCfg = {
   },
   language: 'IELTS 6.5+ / TOEFL 83+ for English programs',
   universities: [
-    { name: 'University of Copenhagen', url: 'https://www.ku.dk/english/', degrees: ['masters', 'phd'] },
-    { name: 'Technical University of Denmark (DTU)', profile: 'tech', url: 'https://www.dtu.dk/english/education', degrees: ['masters', 'phd'] },
-    { name: 'Aarhus University', url: 'https://www.au.dk/en/', degrees: ['masters', 'phd'] },
+    {
+      name: 'University of Copenhagen',
+      url: 'https://www.ku.dk/english/',
+      degrees: ['masters', 'phd'],
+      deadlines: { phd: '31 Jan 2027 (open position)' },
+      notes: ['Open position: AI-driven knowledge graphs and network models of plant stress responses, deadline 31 Jan 2027.'],
+      phdPrograms: [
+        dkPosition('ku-plant-knowledge-graphs', 'PhD fellowship in AI-driven knowledge graphs and network models of plant stress responses', 'The Department of Plant and Environmental Sciences invites applicants for a PhD fellowship in computational plant biology. The project focuses on fine-tuning large language models to extract knowledge from plant literature, building provenance-aware knowledge graphs, and predicting gene function and stress regulatory networks.', 'Copenhagen', '31 Jan 2027', ['Artificial Intelligence', 'Plant Science', 'Machine Learning', 'Life Sciences', 'Natural Language Processing', 'Knowledge Graphs', 'Large Language Models', 'Plant stress responses', 'Gene function prediction', 'Network models']),
+      ],
+    },
+    {
+      name: 'Technical University of Denmark (DTU)',
+      profile: 'tech',
+      url: 'https://www.dtu.dk/english/education',
+      degrees: ['masters', 'phd'],
+      deadlines: { phd: 'Varies by position (20 Dec 2026 to 18 Jan 2027)' },
+      notes: ['Open position: Data Science for Healthy and Sustainable Microbial Foods and Food Systems, deadline 20 Dec 2026.', 'Open position: AI Supported Modelling of Product Architecture and Configurator for Logistics Services, deadline 16 Jan 2027.', 'Open position: Billion-atom simulations on supercomputers, deadline 17 Jan 2027.', 'Open positions: Quantum science and technology fellowships (4 positions), deadline 18 Jan 2027.'],
+      phdPrograms: [
+        dkPosition('dtu-microbial-foods', 'PhD scholarship in Data Science for Healthy and Sustainable Microbial Foods and Food Systems', 'This PhD project focuses on creating a FAIR-compliant foundational database that integrates environmental impact data and nutritional metrics for over 500 foods, including novel microbial alternatives. The student will harmonize food records, develop machine learning applications for dataset extension, and build modeling frameworks to estimate environmental and health impacts. The work is part of the BRIGHT research… (the source text is cut off here).', 'Kgs. Lyngby', '20 Dec 2026', ['Artificial Intelligence', 'Renewable Energy', 'Environmental Engineering', 'Machine Learning', 'Energy Systems', 'Data Science', 'Life Cycle Assessment', 'Microbial foods', 'Sustainable food systems'], { funding: 'Fully funded, 3 years (full-time post under the Danish academics’ agreement). Start: 1 March 2027, or by agreement', link: 'https://lnkd.in/deNuUXdd', source: 'EveryPhD list updated 6 Dec 2026 and a LinkedIn shortlist' }),
+        dkPosition('dtu-logistics-configurator', 'PhD in AI Supported Modelling of Product Architecture and Configurator for Logistics Services', 'This PhD project investigates how artificial intelligence, particularly large language models and retrieval-augmented generation, can support the modeling of service architectures and configurators for global logistics services. The student will combine conceptual research, industrial case studies, and design science research in collaboration with industrial partners such as DSV and Aalto University.', 'Kgs. Lyngby', '16 Jan 2027', ['Artificial Intelligence', 'Manufacturing', 'Information Systems', 'Machine Learning', 'Engineering', 'Natural Language Processing', 'Product architecture', 'Configurators', 'Logistics services', 'Large Language Models']),
+        dkPosition('dtu-billion-atom', 'Billion-atom simulations on supercomputers', 'Run massively parallel simulations of metals and write data analysis methods for how defects organise.', 'not listed in the source', '17 Jan 2027', [], { funding: 'Salaried PhD position at DTU', link: 'https://lnkd.in/dhwzHs4x', source: LINKEDIN }),
+        dkPosition('dtu-quantum-fellowships', 'Quantum science and technology fellowships (4 positions)', 'Design your own quantum research project across DTU and the University of Copenhagen.', 'DTU and University of Copenhagen', '18 Jan 2027', [], { funding: 'Fully funded fellowships, with salary or grants', link: 'https://lnkd.in/dCFQKyZy', source: LINKEDIN }),
+      ],
+    },
+    {
+      name: 'Aarhus University',
+      url: 'https://www.au.dk/en/',
+      degrees: ['masters', 'phd'],
+      deadlines: { phd: '3 Jan 2027 (open position)' },
+      notes: ['Open position: Advancing Environmental Risk Prediction through Distributional Regression, deadline 3 Jan 2027.'],
+      phdPrograms: [
+        dkPosition('au-environmental-risk', 'Advancing Environmental Risk Prediction through Distributional Regression', 'This PhD project focuses on advancing environmental risk prediction in aquatic ecosystems using machine-learning-enhanced distributional regression. The student will compile large-scale environmental datasets, model phytoplankton dynamics and water quality, and quantify extreme environmental conditions and climate change impacts.', 'Aarhus', '3 Jan 2027', ['Artificial Intelligence', 'Environmental Engineering', 'Ecology & Evolution', 'Machine Learning', 'Engineering', 'Life Sciences', 'Distributional regression', 'Environmental risk prediction', 'Aquatic Ecosystems', 'Phytoplankton dynamics'], { funding: 'Fully funded, 3 years (salaried academic staff post, salary grades 4 to 8)', link: 'https://lnkd.in/dtbZ-HbJ', source: 'EveryPhD list updated 6 Dec 2026 and a LinkedIn shortlist' }),
+      ],
+    },
+    {
+      name: 'University of Southern Denmark (SDU)',
+      url: 'https://www.sdu.dk/en',
+      degrees: ['phd'],
+      deadlines: { phd: 'Varies by position (14 Dec 2026 to 28 Jan 2027; one position lists no date)' },
+      notes: ['Open position: Dexterous Manipulation for Laboratory Automation (Odense), deadline 28 Jan 2027, DKK 37,313 per month.', 'Open position: Sustainable and AI-Driven Software Development (Vejle), deadline 14 Dec 2026.', 'Open position: Foundation Models for Multi-Agent Reinforcement Learning, no deadline listed in the source.', 'Open position: Transformer pose estimation for physical AI, deadline 4 Jan 2027, DKK 37,313 per month including pension.'],
+      phdPrograms: [
+        dkPosition('sdu-dexterous-manipulation', 'PhD in Dexterous Manipulation for Laboratory Automation', 'This 3-year PhD position at SDU Robotics focuses on enabling robots with dexterous grippers to perform laboratory automation tasks previously requiring human labor. The successful candidate will develop physical AI, robot simulation models, control algorithms, and perception systems.', 'Odense', '28 Jan 2027', ['Artificial Intelligence', 'Control Engineering', 'Computer Vision', 'Machine Learning', 'Engineering', 'Dexterous manipulation', 'Robot Control', 'Reinforcement Learning', 'Robot simulation', 'Laboratory automation'], { funding: 'Fully funded, DKK 37,313 per month, 3 years' }),
+        dkPosition('sdu-ai-software-development', 'PhD in Sustainable and AI-Driven Software Development', 'The Sustainable and AI-Driven Software Development Group at the University of Southern Denmark invites applications for PhD fellowships in computer science. The successful candidates will conduct research at the intersection of software engineering, artificial intelligence, and sustainability.', 'Vejle', '14 Dec 2026', ['Artificial Intelligence', 'Software', 'Machine Learning', 'Sustainable software engineering', 'AI-driven software development', 'Software Architecture', 'Cloud and distributed computing', 'Empirical software engineering']),
+        dkPosition('sdu-foundation-models-marl', 'PhD Position in Foundation Models for Multi-Agent Reinforcement Learning', 'This PhD position focuses on investigating new algorithmic principles for foundation models and multi-agent reinforcement learning. The successful candidate will develop theoretical insights into autonomous behavior, test them in simulation environments, and publish at top-tier venues.', 'Odense', 'not listed in the source', ['Artificial Intelligence', 'Applied Mathematics', 'Machine Learning', 'Mathematics & Statistics', 'Reinforcement Learning', 'Multi-Agent Systems', 'Probabilistic Models', 'Algorithmic principles']),
+        dkPosition('sdu-transformer-pose', 'Transformer pose estimation for physical AI', 'Design multi-modal transformer models that track the pose of non-rigid objects, then train and test them on robots.', 'not listed in the source', '4 Jan 2027', [], { funding: '3-year salaried post, DKK 37,313 a month including pension', link: 'https://lnkd.in/dshDrabh', source: LINKEDIN }),
+      ],
+    },
+    {
+      name: 'Aalborg University',
+      url: 'https://www.aau.dk/',
+      degrees: ['phd'],
+      deadlines: { phd: '18 Dec 2026 (open position)' },
+      notes: ['Open position: Marine Vision and Artificial Intelligence (Visual Analysis and Perception Lab), deadline 18 Dec 2026. One or more stipends are offered.'],
+      phdPrograms: [
+        dkPosition('aau-marine-vision', 'PhD in Marine Vision and Artificial Intelligence', 'The Visual Analysis and Perception Lab at Aalborg University is offering one or more PhD stipends in Marine Vision and Artificial Intelligence. The successful candidate will investigate computer vision and AI techniques for reliable visual monitoring in complex marine environments, focusing on tasks such as species identification, tracking, and anomaly detection.', 'Aalborg', '18 Dec 2026', ['Computer Vision', 'Aquatic Science', 'Artificial Intelligence', 'Life Sciences', 'Machine Learning', 'Marine monitoring', 'Species Identification', 'Image Processing']),
+      ],
+    },
   ],
   portals: [
     {

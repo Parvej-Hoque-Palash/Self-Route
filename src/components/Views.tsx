@@ -328,14 +328,18 @@ const ProfessorList = ({ professors }: { professors: ProfessorItem[] }) => (
             {professors.map((f) => (
               <li key={f.id} className="py-3 first:pt-0 last:pb-0">
                 <h3 className="font-semibold text-[#111827] dark:text-[#F9FAFB]">{f.name}</h3>
-                <a href={`mailto:${f.email}`} className="mt-1 inline-flex items-center gap-2 break-all text-sm text-[#A800E5] hover:underline dark:text-[#B833F5]">
-                  <Mail size={14} /> {f.email}
-                </a>
-                <ul className="mt-2 flex flex-wrap gap-2">
-                  {f.researchInterests.map((t) => (
-                    <li key={t} className="rounded-full bg-[#F3E8FF] px-3 py-1 text-xs text-[#6B21A8] dark:bg-[#2E1049] dark:text-[#E9D5FF]">{t}</li>
-                  ))}
-                </ul>
+                {f.email && (
+                  <a href={`mailto:${f.email}`} className="mt-1 inline-flex items-center gap-2 break-all text-sm text-[#A800E5] hover:underline dark:text-[#B833F5]">
+                    <Mail size={14} /> {f.email}
+                  </a>
+                )}
+                {f.researchInterests.length > 0 && (
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {f.researchInterests.map((t) => (
+                      <li key={t} className="rounded-full bg-[#F3E8FF] px-3 py-1 text-xs text-[#6B21A8] dark:bg-[#2E1049] dark:text-[#E9D5FF]">{t}</li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
@@ -367,13 +371,14 @@ const DirectBrowser = ({ entity, universities }: { entity: string; universities:
 
   const open = (uni: UniversityItem, program: ProgramItem) => {
     setSel({ uni, program });
-    setTab(program.professors?.length ? 'prof' : 'how');
+    setTab(program.professors?.length || program.note ? 'prof' : 'how');
     window.scrollTo({ top: 0 });
   };
 
   if (sel) {
     const { uni, program } = sel;
-    const tabs = program.professors?.length ? [{ id: 'prof' as const, label: 'Professors' }, ...DIRECT_TABS] : DIRECT_TABS;
+    const hasProfs = !!program.professors?.length;
+    const tabs = hasProfs || program.note ? [{ id: 'prof' as const, label: hasProfs ? 'Professors' : 'Position details' }, ...DIRECT_TABS] : DIRECT_TABS;
     const details = program.details ?? uni.details;
     return (
       <div className="space-y-6">
@@ -403,10 +408,15 @@ const DirectBrowser = ({ entity, universities }: { entity: string; universities:
         </div>
         {tab === 'prof' ? (
           <div className="space-y-6">
-            <Heading title={`Professors: ${program.name}`} subtitle={uni.name} />
-            <Card title="Potential supervisors" icon={<GraduationCap size={20} />}>
-              <ProfessorList professors={program.professors ?? []} />
-              <p className="mt-4 text-xs text-[#6B7280] dark:text-[#9CA3AF]">Sample professor data. Replace with real names and emails from the official department page before contacting anyone.</p>
+            <Heading title={`${hasProfs ? 'Professors' : 'Position'}: ${program.name}`} subtitle={uni.name} />
+            <Card title={hasProfs ? 'Potential supervisors' : 'About this position'} icon={<GraduationCap size={20} />}>
+              {hasProfs && <ProfessorList professors={program.professors ?? []} />}
+              <p className="mt-4 text-xs text-[#6B7280] dark:text-[#9CA3AF]">{program.note ?? 'Sample professor data. Replace with real names and emails from the official department page before contacting anyone.'}</p>
+              {program.link && (
+                <a href={program.link} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm text-[#A800E5] hover:underline dark:text-[#B833F5]">
+                  <ExternalLink size={14} /> Open the position page
+                </a>
+              )}
             </Card>
           </div>
         ) : (

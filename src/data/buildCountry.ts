@@ -2,7 +2,7 @@
  * Builds a full Country (Bachelor, Masters, PhD) from a short config.
  * Configs live in countryConfigs.ts. Germany and Sweden are hand-written in countriesData.ts.
  */
-import type { ActionLeafData, Country, DegreeTracks, PortalItem, StepItem, VisaTrackData } from '../types/study';
+import type { ActionLeafData, Country, DegreeTracks, PortalItem, ProgramItem, StepItem, VisaTrackData } from '../types/study';
 import { baseDocuments, defaultPrograms, programsFor, scholarship, scholarshipSteps, uni, visaStep, type Degree, type Profile, type Taught } from './countriesData';
 
 export interface UniCfg {
@@ -14,6 +14,12 @@ export interface UniCfg {
   /** Official application link / window for a specific degree (replaces the country default for that degree) */
   urls?: Partial<Record<Degree, string>>;
   deadlines?: Partial<Record<Degree, string>>;
+  /** Real PhD programs with professors (replaces the sample PhD programs) */
+  phdPrograms?: ProgramItem[];
+  /** Extra notes, eligibility lines and documents shown in this university's PhD guide (PhD only) */
+  notes?: string[];
+  eligibility?: string[];
+  documents?: string[];
   /** Degrees this university is applied to DIRECTLY (default: all three) */
   degrees?: Degree[];
   /** 'tech' (engineering-focused) or 'general'. Picks the sample program list. */
@@ -156,7 +162,8 @@ const tracks = (c: CountryCfg, d: Degree): DegreeTracks => ({
         deadline: u.deadlines?.[d] ?? c.deadlines[d],
         language: c.language,
         gpa: GPA[d],
-        programs: d !== 'phd' && u.programs?.[d] ? programsFor(slug(u.name), u.programs[d]!) : defaultPrograms(slug(u.name), d, u.profile ?? 'general'),
+        programs: d === 'phd' && u.phdPrograms ? u.phdPrograms : d !== 'phd' && u.programs?.[d] ? programsFor(slug(u.name), u.programs[d]!) : defaultPrograms(slug(u.name), d, u.profile ?? 'general'),
+        ...(d === 'phd' ? { extraNotes: u.notes, extraEligibility: u.eligibility, extraDocuments: u.documents } : {}),
       }),
     ),
   portalApply:
